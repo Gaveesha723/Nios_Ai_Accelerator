@@ -1,0 +1,12 @@
+BEGIN 3:niosv_csrind_if:fast__1:hart
+    miselect_in :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    mireg_in :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    siselect_in :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    sireg_in :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    siselect_error_out :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    mireg_wren :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    miselect_error_out :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    mireg_out :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    sireg_wren :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+    sireg_out :  1:niosv_g_core_niosv_system_intel_niosv_g_0_hart:fast:hart
+END 

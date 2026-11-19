@@ -1,0 +1,79 @@
+m255
+K4
+z2
+!s12c _opt
+Z0 !s99 nomlopt
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 dD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/rx_check_work
+T_opt
+!i145 1
+!i144 0
+!s110 1794987981
+V7_L?:UW32T[9VodY3EVS=0
+04 21 4 work uart_rx_file_selftest fast 0
+=1-e0d4648ecf33-6afd57cc-223-5e08
+R0
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U2 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work rx_check_lib
+tCvgOpt 0 defaultOptions 1107585188
+n@_opt
+OL;O;2025.2;82
+valtera_avalon_jtag_uart_sim_scfifo_r
+Z2 2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_file_selftest.sv
+Z3 DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+Z4 !s110 1794987979
+!i10b 1
+!s100 Mhdin=BV?L1obRa2_J7ZA1
+I21i6DEE_kC]XI258f<Hd;1
+S1
+R1
+w1794970680
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv
+!i122 0
+L0 5 94
+Z5 VDg1SIo80bB@j0V0VzS_@n1
+Z6 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z7 !s108 1794987979.000000
+Z8 !s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_file_selftest.sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv|
+Z9 !s90 -reportprogress|300|-sv|-work|rx_check_lib|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_file_selftest.sv|
+!i113 0
+Z10 o-sv -work rx_check_lib -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z11 tCvgOpt 0 defaultOptions 1085333592
+vuart_rx_file_selftest
+R2
+R3
+R4
+!i10b 1
+!s100 MG9F=h`EgdCm7f4YmemAl0
+IAjzP3m]Mfo[HEWZg7Q_R03
+S1
+R1
+w1794970802
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_file_selftest.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_file_selftest.sv
+!i122 0
+L0 3 75
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R11

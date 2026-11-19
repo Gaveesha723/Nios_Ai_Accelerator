@@ -1,0 +1,161 @@
+m255
+K4
+z2
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/work
+valtera_avalon_jtag_uart
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart.sv
+Z1 DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+Z2 !s110 1794991794
+!i10b 1
+!s100 VmzlWO3FNngB7T4c4jIKV1
+I4OB9QjKP8iBCN>[PkQ1[Z1
+S1
+R0
+Z3 w1794988583
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart.sv
+!i122 14
+L0 22 269
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+Z5 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z6 !s108 1794991794.000000
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart.sv|
+!s90 -reportprogress|300|-sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart.sv|-L|altera_common_sv_packages|-work|jtag_uart_0|
+!i113 0
+Z7 o-sv -L altera_common_sv_packages -work jtag_uart_0 -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z8 tCvgOpt 0 defaultOptions 1085333592
+valtera_avalon_jtag_uart_log_module
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_log_module.sv
+R1
+R2
+!i10b 1
+!s100 17YdXC32mV[6McZ[[Xbzz3
+IX`c0]>iM;Ngzb1TVd@hM>3
+S1
+R0
+R3
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_log_module.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_log_module.sv
+!i122 15
+L0 22 38
+R4
+R5
+r1
+!s85 0
+31
+R6
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_log_module.sv|
+!s90 -reportprogress|300|-sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_log_module.sv|-L|altera_common_sv_packages|-work|jtag_uart_0|
+!i113 0
+R7
+R8
+valtera_avalon_jtag_uart_scfifo_r
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_r.sv
+R1
+Z9 !s110 1794991795
+!i10b 1
+!s100 mk4GOGc3?S8W0Nc1XM_ie3
+I6ENOGd15:1ZjW9[K:o41M0
+S1
+R0
+R3
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_r.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_r.sv
+!i122 16
+L0 22 91
+R4
+R5
+r1
+!s85 0
+31
+Z10 !s108 1794991795.000000
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_r.sv|
+!s90 -reportprogress|300|-sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_r.sv|-L|altera_common_sv_packages|-work|jtag_uart_0|
+!i113 0
+R7
+R8
+valtera_avalon_jtag_uart_scfifo_w
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_w.sv
+R1
+R9
+!i10b 1
+!s100 B2hPl>i5^RL=NXPeX=iC:3
+Ii6T_8XHHnYc7WaYbWkeVP3
+S1
+R0
+R3
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_w.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_w.sv
+!i122 17
+L0 22 90
+R4
+R5
+r1
+!s85 0
+31
+R10
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_w.sv|
+!s90 -reportprogress|300|-sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_scfifo_w.sv|-L|altera_common_sv_packages|-work|jtag_uart_0|
+!i113 0
+R7
+R8
+valtera_avalon_jtag_uart_sim_scfifo_r
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv
+R1
+!s110 1794991796
+!i10b 1
+!s100 Mhdin=BV?L1obRa2_J7ZA1
+Ice8Yh<E9M0X=[nIeEHJP@3
+S1
+R0
+w1794970680
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv
+!i122 20
+L0 5 94
+R4
+R5
+r1
+!s85 0
+31
+!s108 1794991796.000000
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv|
+!s90 -reportprogress|300|-sv|-work|jtag_uart_0|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/uart_rx_from_file.sv|
+!i113 0
+o-sv -work jtag_uart_0 -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R8
+valtera_avalon_jtag_uart_sim_scfifo_w
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_sim_scfifo_w.sv
+R1
+R9
+!i10b 1
+!s100 eS^dRo^N7^nQB[kc]MF6b2
+I<>k?YVLbnYC:fUgVfjF=Q3
+S1
+R0
+R3
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_sim_scfifo_w.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_sim_scfifo_w.sv
+!i122 19
+L0 22 95
+R4
+R5
+r1
+!s85 0
+31
+R10
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_sim_scfifo_w.sv|
+!s90 -reportprogress|300|-sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_jtag_uart_sim_scfifo_w.sv|-L|altera_common_sv_packages|-work|jtag_uart_0|
+!i113 0
+R7
+R8

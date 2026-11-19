@@ -1,0 +1,53 @@
+m255
+K4
+z2
+!s12c _opt
+Z0 !s99 nomlopt
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 dD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/work
+T_opt
+!i145 1
+!i144 0
+!s110 1794988924
+V_AgHmf@[A>M0G2iP:D0aW1
+04 15 4 work niosv_system_tb fast 0
+=1-e0d4648ecf33-6afd5b7b-242-5978
+R0
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U262 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work -L work -L work_lib -L altera_common_sv_packages -L error_adapter_0 -L niosv_reset_controller -L avalon_st_adapter -L rsp_mux_002 -L rsp_mux -L rsp_demux -L cmd_mux_001 -L cmd_mux -L cmd_demux_002 -L cmd_demux -L jtag_uart_0_avalon_jtag_slave_burst_adapter -L intel_niosv_g_0_instruction_manager_wr_limiter -L router_008 -L router_005 -L router_004 -L router_002 -L router -L jtag_uart_0_avalon_jtag_slave_agent_rsp_fifo -L jtag_uart_0_avalon_jtag_slave_agent -L intel_niosv_g_0_data_manager_agent -L jtag_uart_0_avalon_jtag_slave_translator -L intel_niosv_g_0_data_manager_translator -L irq_mapper -L dbg_mod -L timer_module -L hart -L rst_controller -L mm_interconnect_0 -L onchip_memory2_0 -L jtag_uart_0 -L intel_niosv_g_0 -L niosv_system_inst_reset_bfm -L niosv_system_inst_clk_bfm -L niosv_system_inst -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneive_ver +acc
+tCvgOpt 0 defaultOptions 1107585188
+n@_opt
+OL;O;2025.2;82
+R1
+vniosv_system_tb
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/niosv_system_tb.v
+!s110 1794991796
+!i10b 1
+!s100 SaLSd0z[7miULP3o8ZG:E2
+Ifi6E_HLZ?0Oh?n1PCoQ6m0
+R1
+w1794988578
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/niosv_system_tb.v
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/niosv_system_tb.v
+!i122 2
+L0 6 27
+VDg1SIo80bB@j0V0VzS_@n1
+OL;L;2025.2;82
+r1
+!s85 0
+31
+!s108 1794991796.000000
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/niosv_system_tb.v|
+!s90 -reportprogress|300|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/niosv_system_tb.v|
+!i113 0
+o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+tCvgOpt 0 defaultOptions 1085333592

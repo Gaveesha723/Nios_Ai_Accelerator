@@ -1,0 +1,20 @@
+# Quartus compilation databases
+/db/
+/incremental_db/
+
+# Generated compilation output
+/output_files/
+
+# Backup files
+*.bak
+
+# Simulation logs and waveforms
+transcript
+*.wlf
+*.vcd
+
+# Generated software compilation files
+**/CMakeFiles/
+**/CMakeCache.txt
+*.o
+*.a

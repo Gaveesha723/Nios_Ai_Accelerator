@@ -1,0 +1,4 @@
+Nios V/g digit classifier: ready for an 8x8 image.
+Enter 64 pixels (0..16), separated by commas or spaces:
+Predicted digit: 3
+Enter 64 pixels (0..16), separated by commas or spaces:

@@ -1,0 +1,37 @@
+m255
+K4
+z2
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/mentor
+valtera_avalon_reset_source
+2./../niosv_system_tb/simulation/submodules/altera_avalon_reset_source.sv
+DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+DXx25 altera_common_sv_packages 13 verbosity_pkg 0 22 fBMO8m0m<YU8;NW41<;I33
+!s110 1791111784
+!i10b 1
+!s100 @B`PlE=oJfUJAN0JA9R9F0
+IP1_V<RkJ9]f3RhT6Kl;<Q2
+S1
+R0
+w1791013618
+8./../niosv_system_tb/simulation/submodules/altera_avalon_reset_source.sv
+F./../niosv_system_tb/simulation/submodules/altera_avalon_reset_source.sv
+!i122 4
+L0 23 79
+VDg1SIo80bB@j0V0VzS_@n1
+OL;L;2025.2;82
+r1
+!s85 0
+31
+!s108 1791111784.000000
+!s107 ./../niosv_system_tb/simulation/submodules/altera_avalon_reset_source.sv|
+!s90 -reportprogress|300|-sv|./../niosv_system_tb/simulation/submodules/altera_avalon_reset_source.sv|-L|altera_common_sv_packages|-work|niosv_system_inst_reset_bfm|
+!i113 0
+o-sv -L altera_common_sv_packages -work niosv_system_inst_reset_bfm -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+tCvgOpt 0 defaultOptions 1085333592

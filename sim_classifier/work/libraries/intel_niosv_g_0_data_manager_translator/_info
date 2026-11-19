@@ -1,0 +1,36 @@
+m255
+K4
+z2
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/work
+valtera_merlin_axi_translator
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_merlin_axi_translator.sv
+DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+!s110 1794991771
+!i10b 1
+!s100 KOeL188H9a]=W>?<f;3_g0
+IP=2dR7=49NJd;dAH^M`FP2
+S1
+R0
+w1794988593
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_merlin_axi_translator.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_merlin_axi_translator.sv
+!i122 2
+L0 40 541
+VDg1SIo80bB@j0V0VzS_@n1
+OL;L;2025.2;82
+r1
+!s85 0
+31
+!s108 1794991771.000000
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_merlin_axi_translator.sv|
+!s90 -reportprogress|300|-sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_merlin_axi_translator.sv|-L|altera_common_sv_packages|-work|intel_niosv_g_0_data_manager_translator|
+!i113 0
+o-sv -L altera_common_sv_packages -work intel_niosv_g_0_data_manager_translator -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+tCvgOpt 0 defaultOptions 1085333592

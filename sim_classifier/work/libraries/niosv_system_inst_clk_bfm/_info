@@ -1,0 +1,37 @@
+m255
+K4
+z2
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/sim_classifier/work
+valtera_avalon_clock_source
+2D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_clock_source.sv
+DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+DXx25 altera_common_sv_packages 13 verbosity_pkg 0 22 FS?DR8?aXoidi??C`Jf1S1
+!s110 1794991796
+!i10b 1
+!s100 =1CnZKMMI1g@DzAZed5lF1
+IVjhNKQi?<i=:XKYVe9:WH0
+S1
+R0
+w1794988582
+8D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_clock_source.sv
+FD:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_clock_source.sv
+!i122 2
+L0 23 70
+VDg1SIo80bB@j0V0VzS_@n1
+OL;L;2025.2;82
+r1
+!s85 0
+31
+!s108 1794991796.000000
+!s107 D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_clock_source.sv|
+!s90 -reportprogress|300|-sv|D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system/testbench/niosv_system_tb/simulation/submodules/altera_avalon_clock_source.sv|-L|altera_common_sv_packages|-work|niosv_system_inst_clk_bfm|
+!i113 0
+o-sv -L altera_common_sv_packages -work niosv_system_inst_clk_bfm -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+tCvgOpt 0 defaultOptions 1085333592

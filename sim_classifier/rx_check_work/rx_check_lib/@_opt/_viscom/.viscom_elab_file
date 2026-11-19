@@ -1,0 +1,1 @@
+D:/Important/Quartus/questa_fse/win64/VisualizerRls/bin/viscom.exe -nolock -quiet -jmem_size 934320 rx_check_lib.uart_rx_file_selftest -quiet -auto_acc_if_foreign -work rx_check_lib -allow_unnamed -o _opt -id 1-e0d4648ecf33-6afd57cc-223-5e08
