@@ -49,3 +49,63 @@ module hidden_buffer #(
     assign rd_data = hid[rd_idx];
 
 endmodule
+
+
+// ============================================================================
+// argmax_unit.sv - running arg-max over the Dense 2 scores
+// ----------------------------------------------------------------------------
+// The scores arrive one per cycle in order 0,1,...,NUM_OUT-1.  The unit keeps
+// the best score and its index so far, so when the last score arrives the
+// digit is already known (no separate argmax stage).
+//
+// Tie rule:  TIE_LAST = 0 -> the FIRST (lowest index) maximum wins   (score >  best)
+//            TIE_LAST = 1 -> the LAST  (highest index) maximum wins  (score >= best)
+// *** Make this match the argmax in your C code. ***
+// ============================================================================
+module argmax_unit #(
+    parameter NUM_OUT  = 10,
+    parameter TIE_LAST = 0
+)(
+    input  logic                clk,
+    input  logic                rst_n,
+
+    input  logic                in_valid,       // a Dense 2 score is present
+    input  logic [3:0]          in_idx,         // neuron index 0..NUM_OUT-1
+    input  logic signed [31:0]  in_score,
+
+    output logic [3:0]          digit,
+    output logic                digit_valid     // one-cycle pulse
+);
+
+    logic signed [31:0] best_score;
+    logic [3:0]         best_idx;
+    logic               take;
+
+    always_comb begin
+        if (in_idx == 4'd0)
+            take = 1'b1;                        // first score of an inference
+        else if (TIE_LAST)
+            take = (in_score >= best_score);
+        else
+            take = (in_score >  best_score);
+    end
+
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin
+            digit_valid <= 1'b0;
+        end else begin
+            digit_valid <= 1'b0;
+            if (in_valid) begin
+                if (take) begin
+                    best_score <= in_score;
+                    best_idx   <= in_idx;
+                end
+                if (in_idx == NUM_OUT - 1) begin
+                    digit       <= take ? in_idx : best_idx;
+                    digit_valid <= 1'b1;
+                end
+            end
+        end
+    end
+
+endmodule
