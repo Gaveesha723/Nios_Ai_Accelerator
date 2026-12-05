@@ -35,54 +35,15 @@ module mult_stage #(
     output logic [16*P-1:0]      prod_vec
 );
 
-    logic v_q;
-    logic [TAG_W-1:0] t_q;
-
-    always_ff @(posedge clk) begin
-        if (!rst_n)
-            v_q <= 1'b0;
-        else
-            v_q <= in_valid;
-
-        t_q <= in_tag;
-    end
 
     always_ff @(posedge clk) begin
         if (!rst_n)
             out_valid <= 1'b0;
         else
-            out_valid <= v_q;
+            out_valid <= in_valid;
 
-        out_tag <= t_q;
+        out_tag <= in_tag;
     end
-
-    generate
-        for (genvar i = 0; i < P; i = i + 1) begin : lane
-
-            logic [7:0] x_q, w_q;
-            logic signed [8:0] xs, ws;
-            logic signed [17:0] full;
-            logic signed [15:0] p_q;
-
-            always_ff @(posedge clk) begin
-                x_q <= x_vec[8*i +: 8];
-                w_q <= w_vec[8*i +: 8];
-            end
-
-            always_comb begin
-                xs = $signed({1'b0, x_q});
-                ws = $signed({w_q[7], w_q});
-                full = xs * ws;
-            end
-
-            always_ff @(posedge clk) begin
-                p_q <= full[15:0];
-            end
-
-            assign prod_vec[16*i +: 16] = p_q;
-
-        end
-    endgenerate
 
     generate
         for (genvar i = 0; i < P; i = i + 1) begin : lane
