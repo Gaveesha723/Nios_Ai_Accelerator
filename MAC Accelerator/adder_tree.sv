@@ -48,11 +48,11 @@ module adder_tree_pipe #(
 
     generate
         for (genvar l = 0; l < LEVELS; l = l + 1) begin : lvl
-            localparam N_IN    = P >> l;
-            localparam W_IN    = PROD_W + l;
-            localparam N_OUT   = N_IN / 2;
-            localparam W_OUT   = W_IN + 1;
-            localparam REG_OUT = (((l + 1) % PIPE_EVERY) == 0) || (l == LEVELS - 1);
+            localparam N_IN    = P >> l;     // left shift = divide by 2 to get the number of inputs at this level
+            localparam W_IN    = PROD_W + l; // width of inputs at this level
+            localparam N_OUT   = N_IN / 2;   // number of outputs at this level
+            localparam W_OUT   = W_IN + 1;   // width of outputs at this level
+            localparam REG_OUT = (((l + 1) % PIPE_EVERY) == 0) || (l == LEVELS - 1); // check if this level should be registered
 
             tree_level #(
                 .N_IN   (N_IN),
