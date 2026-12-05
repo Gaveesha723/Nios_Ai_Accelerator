@@ -84,4 +84,30 @@ module mult_stage #(
         end
     endgenerate
 
+    generate
+        for (genvar i = 0; i < P; i = i + 1) begin : lane
+
+            logic [7:0] x_in, w_in;
+            logic signed [8:0] xs, ws;
+            logic signed [17:0] full;
+            logic signed [15:0] p_q;
+
+            // Combinational multiplication
+            always_comb begin
+                x_in = x_vec[8*i +: 8];
+                w_in = w_vec[8*i +: 8];
+                xs = $signed({1'b0, x_in});
+                ws = $signed({w_in[7], w_in});
+                full = xs * ws;
+            end
+
+            always_ff @(posedge clk) begin
+                p_q <= full[15:0];
+            end
+
+            assign prod_vec[16*i +: 16] = p_q;
+
+        end
+    endgenerate
+
 endmodule
