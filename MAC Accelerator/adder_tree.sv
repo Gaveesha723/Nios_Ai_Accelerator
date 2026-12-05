@@ -1,5 +1,5 @@
 // ============================================================================
-// adder_tree_pipe.v  -  Pipelined balanced reduction tree
+// adder_tree_pipe.sv  -  Pipelined balanced reduction tree
 // ----------------------------------------------------------------------------
 // Sums P signed PROD_W-bit values into one SUM_W-bit value, SUM_W =
 // PROD_W + log2(P)   (P=64, PROD_W=16  ->  22 bits).
@@ -18,16 +18,16 @@ module adder_tree_pipe #(
     parameter TAG_W      = 8,
     parameter PIPE_EVERY = 1
 )(
-    input  wire                         clk,
-    input  wire                         rst_n,
+    input  logic                              clk,
+    input  logic                              rst_n,
 
-    input  wire                         in_valid,
-    input  wire [TAG_W-1:0]             in_tag,
-    input  wire [P*PROD_W-1:0]          prod_vec,   // P signed values
+    input  logic                              in_valid,
+    input  logic [TAG_W-1:0]                  in_tag,
+    input  logic [P*PROD_W-1:0]               prod_vec,   // P signed values
 
-    output wire                         out_valid,
-    output wire [TAG_W-1:0]             out_tag,
-    output wire signed [PROD_W+$clog2(P)-1:0] out_sum
+    output logic                              out_valid,
+    output logic [TAG_W-1:0]                  out_tag,
+    output logic signed [PROD_W+$clog2(P)-1:0] out_sum
 );
 
     localparam LEVELS  = $clog2(P);
@@ -36,19 +36,18 @@ module adder_tree_pipe #(
     localparam LATENCY = (LEVELS + PIPE_EVERY - 1) / PIPE_EVERY;
 
     // One wide bus: slot l holds the (packed) values entering level l.
-    wire [(LEVELS+1)*SLOT-1:0]     bus;
-    wire [LEVELS:0]                vbus;
-    wire [(LEVELS+1)*TAG_W-1:0]    tbus;
+    logic [(LEVELS+1)*SLOT-1:0]   bus;
+    logic [LEVELS:0]              vbus;
+    logic [(LEVELS+1)*TAG_W-1:0]  tbus;
 
     // level 0 = the products
-    assign bus[0 +: P*PROD_W]              = prod_vec;
-    assign bus[P*PROD_W +: SLOT-P*PROD_W]  = {(SLOT-P*PROD_W){1'b0}};
-    assign vbus[0]                         = in_valid;
-    assign tbus[0 +: TAG_W]                = in_tag;
+    assign bus[0 +: P*PROD_W]             = prod_vec;
+    assign bus[P*PROD_W +: SLOT-P*PROD_W] = '0;
+    assign vbus[0]                        = in_valid;
+    assign tbus[0 +: TAG_W]               = in_tag;
 
-    genvar l;
     generate
-        for (l = 0; l < LEVELS; l = l + 1) begin : lvl
+        for (genvar l = 0; l < LEVELS; l = l + 1) begin : lvl
             localparam N_IN    = P >> l;
             localparam W_IN    = PROD_W + l;
             localparam N_OUT   = N_IN / 2;
@@ -72,8 +71,7 @@ module adder_tree_pipe #(
             );
 
             // tie off the unused upper bits of the next slot
-            assign bus[(l+1)*SLOT + N_OUT*W_OUT +: SLOT-N_OUT*W_OUT] =
-                   {(SLOT-N_OUT*W_OUT){1'b0}};
+            assign bus[(l+1)*SLOT + N_OUT*W_OUT +: SLOT-N_OUT*W_OUT] = '0;
         end
     endgenerate
 
@@ -83,9 +81,8 @@ module adder_tree_pipe #(
 
 endmodule
 
-
 // ============================================================================
-// tree_level.v  -  One level of the balanced adder tree
+// tree_level.sv  -  One level of the balanced adder tree
 // ----------------------------------------------------------------------------
 // Adds neighbouring pairs:  N_IN values of W_IN bits  ->  N_IN/2 values of
 // W_IN+1 bits (one extra bit, so the add can never overflow).
@@ -98,40 +95,51 @@ module tree_level #(
     parameter TAG_W   = 8,
     parameter REG_OUT = 1
 )(
-    input  wire                         clk,
-    input  wire                         rst_n,
+    input  logic                         clk,
+    input  logic                         rst_n,
 
-    input  wire                         in_valid,
-    input  wire [TAG_W-1:0]             in_tag,
-    input  wire [N_IN*W_IN-1:0]         din,
+    input  logic                         in_valid,
+    input  logic [TAG_W-1:0]             in_tag,
+    input  logic [N_IN*W_IN-1:0]         din,
 
-    output wire                         out_valid,
-    output wire [TAG_W-1:0]             out_tag,
-    output wire [(N_IN/2)*(W_IN+1)-1:0] dout
+    output logic                         out_valid,
+    output logic [TAG_W-1:0]             out_tag,
+    output logic [(N_IN/2)*(W_IN+1)-1:0] dout
 );
 
-    genvar i;
     generate
-        for (i = 0; i < N_IN/2; i = i + 1) begin : add
-            wire signed [W_IN-1:0] a = din[(2*i)   * W_IN +: W_IN];
-            wire signed [W_IN-1:0] b = din[(2*i+1) * W_IN +: W_IN];
-            wire signed [W_IN:0]   s = a + b;      // operands sign-extended
+        for (genvar i = 0; i < N_IN/2; i = i + 1) begin : add
+
+            logic signed [W_IN-1:0] a, b;
+            logic signed [W_IN:0]   s;
+
+            always_comb begin
+                a = din[(2*i)   * W_IN +: W_IN];
+                b = din[(2*i+1) * W_IN +: W_IN];
+                s = a + b;                         // operands sign-extended
+            end
 
             if (REG_OUT) begin : r
-                reg signed [W_IN:0] q;
-                always @(posedge clk) q <= s;
+                logic signed [W_IN:0] q;
+                always_ff @(posedge clk) begin
+                    q <= s;
+                end
                 assign dout[i*(W_IN+1) +: (W_IN+1)] = q;
             end else begin : c
                 assign dout[i*(W_IN+1) +: (W_IN+1)] = s;
             end
+
         end
 
         if (REG_OUT) begin : sb_r
-            reg             v_q;
-            reg [TAG_W-1:0] t_q;
-            always @(posedge clk) begin
-                if (!rst_n) v_q <= 1'b0;
-                else        v_q <= in_valid;
+            logic             v_q;
+            logic [TAG_W-1:0] t_q;
+            always_ff @(posedge clk) begin
+                if (!rst_n)
+                    v_q <= 1'b0;
+                else
+                    v_q <= in_valid;
+
                 t_q <= in_tag;
             end
             assign out_valid = v_q;
