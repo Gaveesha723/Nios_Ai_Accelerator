@@ -1,5 +1,5 @@
 // ============================================================================
-// adder_tree_pipe.sv  -  Pipelined balanced reduction tree
+// adder_tree.sv (module adder_tree_pipe)  -  Pipelined balanced reduction tree
 // ----------------------------------------------------------------------------
 // Sums P signed PROD_W-bit values into one SUM_W-bit value, SUM_W =
 // PROD_W + log2(P)   (P=64, PROD_W=16  ->  22 bits).
@@ -113,11 +113,11 @@ module tree_level #(
             logic signed [W_IN-1:0] a, b;
             logic signed [W_IN:0]   s;
 
-            always_comb begin
-                a = din[(2*i)   * W_IN +: W_IN];
-                b = din[(2*i+1) * W_IN +: W_IN];
-                s = a + b;                         // operands sign-extended
-            end
+            // continuous assigns (same logic as an always_comb block, but
+            // also accepted by Icarus Verilog for quick open-source checks)
+            assign a = din[(2*i)   * W_IN +: W_IN];
+            assign b = din[(2*i+1) * W_IN +: W_IN];
+            assign s = a + b;                      // operands sign-extended
 
             if (REG_OUT) begin : r
                 logic signed [W_IN:0] q;

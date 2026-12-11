@@ -1,9 +1,12 @@
 // ============================================================================
 // tb_mac_line.sv - self-checking testbench for mac_line
-// Run (Icarus):  iverilog -g2012 -o sim tb_mac_line.sv mac_line.sv \
-//                  mult_stage.sv adder_tree_pipe.sv tree_level.sv && vvp sim
-// Override parameters, e.g.:  iverilog -g2012 -Ptb_mac_line.P=8 ...
-// Questa:  vlog *.sv && vsim -c tb_mac_line -do "run -all"
+// Run from the "MAC Accelerator" folder.
+// Icarus:  iverilog -g2012 -o sim tb_mac_line.sv mac_line.sv Mult_stage.sv \
+//                  adder_tree.sv && vvp sim
+//   Override parameters, e.g.:  iverilog -g2012 -Ptb_mac_line.P=8 ...
+// Questa:  vlog -sv tb_mac_line.sv mac_line.sv Mult_stage.sv adder_tree.sv
+//          vsim -c tb_mac_line -gP=64 -do "run -all; quit"
+// Expected last line: PASS   (try -gP=16, -gP=8, -gPIPE_EVERY=2 as well)
 // ============================================================================
 `timescale 1ns/1ps
 module tb_mac_line;

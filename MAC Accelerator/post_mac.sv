@@ -12,13 +12,13 @@
 //   dbg_addr -> dbg_z   : raw z (sum + bias) of any neuron, 1-cycle read
 //                         address = {layer, idx}: 0..63 Dense 1, 64..73 Dense 2
 //   dbg_hid_idx -> dbg_hid : hidden byte (combinational read)
+// The bias ROM comes from the generated model_rom.sv (no BIAS_FILE any more).
 // ============================================================================
 module post_mac #(
     parameter SUM_W     = 22,
     parameter SHIFT     = 6,
     parameter NUM_OUT   = 10,
-    parameter TIE_LAST  = 0,
-    parameter BIAS_FILE = "bias.hex"
+    parameter TIE_LAST  = 0
 )(
     input  logic                     clk,
     input  logic                     rst_n,
@@ -50,7 +50,7 @@ module post_mac #(
     logic [7:0]         a_hid;
     logic a_layer;           // select if its from dense 1 or dense 2
 
-    bias_act_stage #(.SUM_W(SUM_W), .SHIFT(SHIFT), .BIAS_FILE(BIAS_FILE)) u_act (
+    bias_act_stage #(.SUM_W(SUM_W), .SHIFT(SHIFT)) u_act (
         .clk(clk), .rst_n(rst_n),
         .in_valid(in_valid), .in_tag(in_tag), .in_sum(in_sum),
         .out_valid(a_valid), .out_tag(a_tag), .out_z(a_z), .out_hidden(a_hid)

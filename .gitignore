@@ -18,3 +18,12 @@ transcript
 **/CMakeCache.txt
 *.o
 *.a
+
+# Accelerator simulation output (sim_accel/run_accel_tb.do, Icarus runs)
+/sim_accel/work_accel/
+/MAC Accelerator/work/
+/MAC Accelerator/tb_accel
+/MAC Accelerator/sim
+
+# Accelerator app build folder
+/software/app/build_accel/
