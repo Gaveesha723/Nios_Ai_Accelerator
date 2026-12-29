@@ -43,7 +43,7 @@ module niosv_system_onchip_memory2_0 (
                                      )
 ;
 
-  parameter INIT_FILE = "D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/ram.hex";
+  parameter INIT_FILE = "ram.hex";
 
 
   output  [ 31: 0] readdata;

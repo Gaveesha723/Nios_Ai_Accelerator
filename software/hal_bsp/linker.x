@@ -2,9 +2,9 @@
  * linker.x - Linker script
  *
  * Machine generated for CPU 'intel_niosv_g_0' in SOPC Builder design 'niosv_system'
- * SOPC Builder design path: D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system.sopcinfo
+ * SOPC Builder design path: D:/Campus_ACA/Sem_5/DSD/Copy_Accelerator/Nios_Ai_Accelerator/niosv_system.sopcinfo
  *
- * Generated: Wed Oct 07 10:53:39 IST 2026
+ * Generated: Wed Dec 09 22:46:46 IST 2026
  */
 
 /*

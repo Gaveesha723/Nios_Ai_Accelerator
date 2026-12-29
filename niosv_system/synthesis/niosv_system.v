@@ -4,11 +4,22 @@
 
 `timescale 1 ps / 1 ps
 module niosv_system (
-		input  wire  clk_clk,       //   clk.clk
-		input  wire  reset_reset_n  // reset.reset_n
+		input  wire         clk_clk,              //   clk.clk
+		output wire         debug_mac_valid,      // debug.mac_valid
+		output wire [7:0]   debug_mac_tag,        //      .mac_tag
+		output wire [511:0] debug_pixels,         //      .pixels
+		output wire [511:0] debug_weights,        //      .weights
+		output wire [31:0]  debug_sw_result,      //      .sw_result
+		output wire         debug_bus_read,       //      .bus_read
+		output wire         debug_bus_write,      //      .bus_write
+		output wire [5:0]   debug_bus_address,    //      .bus_address
+		output wire [31:0]  debug_bus_writedata,  //      .bus_writedata
+		output wire [31:0]  debug_bus_readdata,   //      .bus_readdata
+		output wire [3:0]   debug_bus_byteenable, //      .bus_byteenable
+		input  wire         reset_reset_n         // reset.reset_n
 	);
 
-	wire         intel_niosv_g_0_dbg_reset_out_reset;                            // intel_niosv_g_0:dbg_reset_out_reset -> [intel_niosv_g_0:ndm_reset_in_reset, rst_controller_001:reset_in1]
+	wire         intel_niosv_g_0_dbg_reset_out_reset;                            // intel_niosv_g_0:dbg_reset_out_reset -> [intel_niosv_g_0:ndm_reset_in_reset, rst_controller:reset_in1]
 	wire   [7:0] intel_niosv_g_0_data_manager_arlen;                             // intel_niosv_g_0:data_manager_arlen -> mm_interconnect_0:intel_niosv_g_0_data_manager_arlen
 	wire   [3:0] intel_niosv_g_0_data_manager_wstrb;                             // intel_niosv_g_0:data_manager_wstrb -> mm_interconnect_0:intel_niosv_g_0_data_manager_wstrb
 	wire         intel_niosv_g_0_data_manager_wready;                            // mm_interconnect_0:intel_niosv_g_0_data_manager_wready -> intel_niosv_g_0:data_manager_wready
@@ -75,6 +86,13 @@ module niosv_system (
 	wire         mm_interconnect_0_intel_niosv_g_0_dm_agent_readdatavalid;       // intel_niosv_g_0:dm_agent_readdatavalid -> mm_interconnect_0:intel_niosv_g_0_dm_agent_readdatavalid
 	wire         mm_interconnect_0_intel_niosv_g_0_dm_agent_write;               // mm_interconnect_0:intel_niosv_g_0_dm_agent_write -> intel_niosv_g_0:dm_agent_write
 	wire  [31:0] mm_interconnect_0_intel_niosv_g_0_dm_agent_writedata;           // mm_interconnect_0:intel_niosv_g_0_dm_agent_writedata -> intel_niosv_g_0:dm_agent_writedata
+	wire  [31:0] mm_interconnect_0_feeder_cpu_test_0_s0_readdata;                // feeder_cpu_test_0:avs_readdata -> mm_interconnect_0:feeder_cpu_test_0_s0_readdata
+	wire         mm_interconnect_0_feeder_cpu_test_0_s0_waitrequest;             // feeder_cpu_test_0:avs_waitrequest -> mm_interconnect_0:feeder_cpu_test_0_s0_waitrequest
+	wire   [5:0] mm_interconnect_0_feeder_cpu_test_0_s0_address;                 // mm_interconnect_0:feeder_cpu_test_0_s0_address -> feeder_cpu_test_0:avs_address
+	wire         mm_interconnect_0_feeder_cpu_test_0_s0_read;                    // mm_interconnect_0:feeder_cpu_test_0_s0_read -> feeder_cpu_test_0:avs_read
+	wire   [3:0] mm_interconnect_0_feeder_cpu_test_0_s0_byteenable;              // mm_interconnect_0:feeder_cpu_test_0_s0_byteenable -> feeder_cpu_test_0:avs_byteenable
+	wire         mm_interconnect_0_feeder_cpu_test_0_s0_write;                   // mm_interconnect_0:feeder_cpu_test_0_s0_write -> feeder_cpu_test_0:avs_write
+	wire  [31:0] mm_interconnect_0_feeder_cpu_test_0_s0_writedata;               // mm_interconnect_0:feeder_cpu_test_0_s0_writedata -> feeder_cpu_test_0:avs_writedata
 	wire         mm_interconnect_0_onchip_memory2_0_s2_chipselect;               // mm_interconnect_0:onchip_memory2_0_s2_chipselect -> onchip_memory2_0:chipselect2
 	wire  [31:0] mm_interconnect_0_onchip_memory2_0_s2_readdata;                 // onchip_memory2_0:readdata2 -> mm_interconnect_0:onchip_memory2_0_s2_readdata
 	wire  [14:0] mm_interconnect_0_onchip_memory2_0_s2_address;                  // mm_interconnect_0:onchip_memory2_0_s2_address -> onchip_memory2_0:address2
@@ -99,13 +117,36 @@ module niosv_system (
 	wire         mm_interconnect_0_onchip_memory2_0_s1_clken;                    // mm_interconnect_0:onchip_memory2_0_s1_clken -> onchip_memory2_0:clken
 	wire         irq_mapper_receiver0_irq;                                       // jtag_uart_0:av_irq -> irq_mapper:receiver0_irq
 	wire  [15:0] intel_niosv_g_0_platform_irq_rx_irq;                            // irq_mapper:sender_irq -> intel_niosv_g_0:platform_irq_rx_irq
-	wire         rst_controller_reset_out_reset;                                 // rst_controller:reset_out -> [intel_niosv_g_0:reset_reset, irq_mapper:reset, jtag_uart_0:rst_n, mm_interconnect_0:intel_niosv_g_0_reset_reset_bridge_in_reset_reset]
-	wire         rst_controller_001_reset_out_reset;                             // rst_controller_001:reset_out -> [mm_interconnect_0:onchip_memory2_0_reset1_reset_bridge_in_reset_reset, onchip_memory2_0:reset]
-	wire         rst_controller_001_reset_out_reset_req;                         // rst_controller_001:reset_req -> onchip_memory2_0:reset_req
+	wire         rst_controller_reset_out_reset;                                 // rst_controller:reset_out -> [feeder_cpu_test_0:reset, mm_interconnect_0:feeder_cpu_test_0_reset_reset_bridge_in_reset_reset, onchip_memory2_0:reset]
+	wire         rst_controller_reset_out_reset_req;                             // rst_controller:reset_req -> [onchip_memory2_0:reset_req, rst_translator:reset_req_in]
+	wire         rst_controller_001_reset_out_reset;                             // rst_controller_001:reset_out -> [intel_niosv_g_0:reset_reset, irq_mapper:reset, jtag_uart_0:rst_n, mm_interconnect_0:intel_niosv_g_0_reset_reset_bridge_in_reset_reset]
+
+	feeder_cpu_test feeder_cpu_test_0 (
+		.clk                (clk_clk),                                            // clock.clk
+		.reset              (rst_controller_reset_out_reset),                     // reset.reset
+		.avs_address        (mm_interconnect_0_feeder_cpu_test_0_s0_address),     //    s0.address
+		.avs_read           (mm_interconnect_0_feeder_cpu_test_0_s0_read),        //      .read
+		.avs_write          (mm_interconnect_0_feeder_cpu_test_0_s0_write),       //      .write
+		.avs_writedata      (mm_interconnect_0_feeder_cpu_test_0_s0_writedata),   //      .writedata
+		.avs_byteenable     (mm_interconnect_0_feeder_cpu_test_0_s0_byteenable),  //      .byteenable
+		.avs_readdata       (mm_interconnect_0_feeder_cpu_test_0_s0_readdata),    //      .readdata
+		.avs_waitrequest    (mm_interconnect_0_feeder_cpu_test_0_s0_waitrequest), //      .waitrequest
+		.mon_valid          (debug_mac_valid),                                    // debug.mac_valid
+		.mon_tag            (debug_mac_tag),                                      //      .mac_tag
+		.mon_pixels         (debug_pixels),                                       //      .pixels
+		.mon_weights        (debug_weights),                                      //      .weights
+		.mon_sw_result      (debug_sw_result),                                    //      .sw_result
+		.mon_bus_read       (debug_bus_read),                                     //      .bus_read
+		.mon_bus_write      (debug_bus_write),                                    //      .bus_write
+		.mon_bus_address    (debug_bus_address),                                  //      .bus_address
+		.mon_bus_writedata  (debug_bus_writedata),                                //      .bus_writedata
+		.mon_bus_readdata   (debug_bus_readdata),                                 //      .bus_readdata
+		.mon_bus_byteenable (debug_bus_byteenable)                                //      .bus_byteenable
+	);
 
 	niosv_system_intel_niosv_g_0 intel_niosv_g_0 (
 		.clk                          (clk_clk),                                                        //                 clk.clk
-		.reset_reset                  (rst_controller_reset_out_reset),                                 //               reset.reset
+		.reset_reset                  (rst_controller_001_reset_out_reset),                             //               reset.reset
 		.instruction_manager_awsize   (intel_niosv_g_0_instruction_manager_awsize),                     // instruction_manager.awsize
 		.instruction_manager_awlen    (intel_niosv_g_0_instruction_manager_awlen),                      //                    .awlen
 		.instruction_manager_awburst  (intel_niosv_g_0_instruction_manager_awburst),                    //                    .awburst
@@ -196,7 +237,7 @@ module niosv_system (
 		.legacySignalAllow          (0)
 	) jtag_uart_0 (
 		.clk            (clk_clk),                                                     //               clk.clk
-		.rst_n          (~rst_controller_reset_out_reset),                             //             reset.reset_n
+		.rst_n          (~rst_controller_001_reset_out_reset),                         //             reset.reset_n
 		.av_chipselect  (mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_chipselect),  // avalon_jtag_slave.chipselect
 		.av_address     (mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_address),     //                  .address
 		.av_read_n      (~mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_read),       //                  .read_n
@@ -223,8 +264,8 @@ module niosv_system (
 		.writedata2  (mm_interconnect_0_onchip_memory2_0_s2_writedata),  //       .writedata
 		.byteenable2 (mm_interconnect_0_onchip_memory2_0_s2_byteenable), //       .byteenable
 		.clk         (clk_clk),                                          //   clk1.clk
-		.reset       (rst_controller_001_reset_out_reset),               // reset1.reset
-		.reset_req   (rst_controller_001_reset_out_reset_req),           //       .reset_req
+		.reset       (rst_controller_reset_out_reset),                   // reset1.reset
+		.reset_req   (rst_controller_reset_out_reset_req),               //       .reset_req
 		.freeze      (1'b0)                                              // (terminated)
 	);
 
@@ -282,8 +323,15 @@ module niosv_system (
 		.intel_niosv_g_0_instruction_manager_rvalid          (intel_niosv_g_0_instruction_manager_rvalid),                     //                                              .rvalid
 		.intel_niosv_g_0_instruction_manager_rready          (intel_niosv_g_0_instruction_manager_rready),                     //                                              .rready
 		.clk_0_clk_clk                                       (clk_clk),                                                        //                                     clk_0_clk.clk
-		.intel_niosv_g_0_reset_reset_bridge_in_reset_reset   (rst_controller_reset_out_reset),                                 //   intel_niosv_g_0_reset_reset_bridge_in_reset.reset
-		.onchip_memory2_0_reset1_reset_bridge_in_reset_reset (rst_controller_001_reset_out_reset),                             // onchip_memory2_0_reset1_reset_bridge_in_reset.reset
+		.feeder_cpu_test_0_reset_reset_bridge_in_reset_reset (rst_controller_reset_out_reset),                                 // feeder_cpu_test_0_reset_reset_bridge_in_reset.reset
+		.intel_niosv_g_0_reset_reset_bridge_in_reset_reset   (rst_controller_001_reset_out_reset),                             //   intel_niosv_g_0_reset_reset_bridge_in_reset.reset
+		.feeder_cpu_test_0_s0_address                        (mm_interconnect_0_feeder_cpu_test_0_s0_address),                 //                          feeder_cpu_test_0_s0.address
+		.feeder_cpu_test_0_s0_write                          (mm_interconnect_0_feeder_cpu_test_0_s0_write),                   //                                              .write
+		.feeder_cpu_test_0_s0_read                           (mm_interconnect_0_feeder_cpu_test_0_s0_read),                    //                                              .read
+		.feeder_cpu_test_0_s0_readdata                       (mm_interconnect_0_feeder_cpu_test_0_s0_readdata),                //                                              .readdata
+		.feeder_cpu_test_0_s0_writedata                      (mm_interconnect_0_feeder_cpu_test_0_s0_writedata),               //                                              .writedata
+		.feeder_cpu_test_0_s0_byteenable                     (mm_interconnect_0_feeder_cpu_test_0_s0_byteenable),              //                                              .byteenable
+		.feeder_cpu_test_0_s0_waitrequest                    (mm_interconnect_0_feeder_cpu_test_0_s0_waitrequest),             //                                              .waitrequest
 		.intel_niosv_g_0_dm_agent_address                    (mm_interconnect_0_intel_niosv_g_0_dm_agent_address),             //                      intel_niosv_g_0_dm_agent.address
 		.intel_niosv_g_0_dm_agent_write                      (mm_interconnect_0_intel_niosv_g_0_dm_agent_write),               //                                              .write
 		.intel_niosv_g_0_dm_agent_read                       (mm_interconnect_0_intel_niosv_g_0_dm_agent_read),                //                                              .read
@@ -324,72 +372,9 @@ module niosv_system (
 
 	niosv_system_irq_mapper irq_mapper (
 		.clk           (clk_clk),                             //       clk.clk
-		.reset         (rst_controller_reset_out_reset),      // clk_reset.reset
+		.reset         (rst_controller_001_reset_out_reset),  // clk_reset.reset
 		.receiver0_irq (irq_mapper_receiver0_irq),            // receiver0.irq
 		.sender_irq    (intel_niosv_g_0_platform_irq_rx_irq)  //    sender.irq
-	);
-
-	altera_reset_controller #(
-		.NUM_RESET_INPUTS          (1),
-		.OUTPUT_RESET_SYNC_EDGES   ("deassert"),
-		.SYNC_DEPTH                (2),
-		.RESET_REQUEST_PRESENT     (0),
-		.RESET_REQ_WAIT_TIME       (1),
-		.MIN_RST_ASSERTION_TIME    (3),
-		.RESET_REQ_EARLY_DSRT_TIME (1),
-		.USE_RESET_REQUEST_IN0     (0),
-		.USE_RESET_REQUEST_IN1     (0),
-		.USE_RESET_REQUEST_IN2     (0),
-		.USE_RESET_REQUEST_IN3     (0),
-		.USE_RESET_REQUEST_IN4     (0),
-		.USE_RESET_REQUEST_IN5     (0),
-		.USE_RESET_REQUEST_IN6     (0),
-		.USE_RESET_REQUEST_IN7     (0),
-		.USE_RESET_REQUEST_IN8     (0),
-		.USE_RESET_REQUEST_IN9     (0),
-		.USE_RESET_REQUEST_IN10    (0),
-		.USE_RESET_REQUEST_IN11    (0),
-		.USE_RESET_REQUEST_IN12    (0),
-		.USE_RESET_REQUEST_IN13    (0),
-		.USE_RESET_REQUEST_IN14    (0),
-		.USE_RESET_REQUEST_IN15    (0),
-		.ADAPT_RESET_REQUEST       (0)
-	) rst_controller (
-		.reset_in0      (~reset_reset_n),                 // reset_in0.reset
-		.clk            (clk_clk),                        //       clk.clk
-		.reset_out      (rst_controller_reset_out_reset), // reset_out.reset
-		.reset_req      (),                               // (terminated)
-		.reset_req_in0  (1'b0),                           // (terminated)
-		.reset_in1      (1'b0),                           // (terminated)
-		.reset_req_in1  (1'b0),                           // (terminated)
-		.reset_in2      (1'b0),                           // (terminated)
-		.reset_req_in2  (1'b0),                           // (terminated)
-		.reset_in3      (1'b0),                           // (terminated)
-		.reset_req_in3  (1'b0),                           // (terminated)
-		.reset_in4      (1'b0),                           // (terminated)
-		.reset_req_in4  (1'b0),                           // (terminated)
-		.reset_in5      (1'b0),                           // (terminated)
-		.reset_req_in5  (1'b0),                           // (terminated)
-		.reset_in6      (1'b0),                           // (terminated)
-		.reset_req_in6  (1'b0),                           // (terminated)
-		.reset_in7      (1'b0),                           // (terminated)
-		.reset_req_in7  (1'b0),                           // (terminated)
-		.reset_in8      (1'b0),                           // (terminated)
-		.reset_req_in8  (1'b0),                           // (terminated)
-		.reset_in9      (1'b0),                           // (terminated)
-		.reset_req_in9  (1'b0),                           // (terminated)
-		.reset_in10     (1'b0),                           // (terminated)
-		.reset_req_in10 (1'b0),                           // (terminated)
-		.reset_in11     (1'b0),                           // (terminated)
-		.reset_req_in11 (1'b0),                           // (terminated)
-		.reset_in12     (1'b0),                           // (terminated)
-		.reset_req_in12 (1'b0),                           // (terminated)
-		.reset_in13     (1'b0),                           // (terminated)
-		.reset_req_in13 (1'b0),                           // (terminated)
-		.reset_in14     (1'b0),                           // (terminated)
-		.reset_req_in14 (1'b0),                           // (terminated)
-		.reset_in15     (1'b0),                           // (terminated)
-		.reset_req_in15 (1'b0)                            // (terminated)
 	);
 
 	altera_reset_controller #(
@@ -417,42 +402,105 @@ module niosv_system (
 		.USE_RESET_REQUEST_IN14    (0),
 		.USE_RESET_REQUEST_IN15    (0),
 		.ADAPT_RESET_REQUEST       (0)
+	) rst_controller (
+		.reset_in0      (~reset_reset_n),                      // reset_in0.reset
+		.reset_in1      (intel_niosv_g_0_dbg_reset_out_reset), // reset_in1.reset
+		.clk            (clk_clk),                             //       clk.clk
+		.reset_out      (rst_controller_reset_out_reset),      // reset_out.reset
+		.reset_req      (rst_controller_reset_out_reset_req),  //          .reset_req
+		.reset_req_in0  (1'b0),                                // (terminated)
+		.reset_req_in1  (1'b0),                                // (terminated)
+		.reset_in2      (1'b0),                                // (terminated)
+		.reset_req_in2  (1'b0),                                // (terminated)
+		.reset_in3      (1'b0),                                // (terminated)
+		.reset_req_in3  (1'b0),                                // (terminated)
+		.reset_in4      (1'b0),                                // (terminated)
+		.reset_req_in4  (1'b0),                                // (terminated)
+		.reset_in5      (1'b0),                                // (terminated)
+		.reset_req_in5  (1'b0),                                // (terminated)
+		.reset_in6      (1'b0),                                // (terminated)
+		.reset_req_in6  (1'b0),                                // (terminated)
+		.reset_in7      (1'b0),                                // (terminated)
+		.reset_req_in7  (1'b0),                                // (terminated)
+		.reset_in8      (1'b0),                                // (terminated)
+		.reset_req_in8  (1'b0),                                // (terminated)
+		.reset_in9      (1'b0),                                // (terminated)
+		.reset_req_in9  (1'b0),                                // (terminated)
+		.reset_in10     (1'b0),                                // (terminated)
+		.reset_req_in10 (1'b0),                                // (terminated)
+		.reset_in11     (1'b0),                                // (terminated)
+		.reset_req_in11 (1'b0),                                // (terminated)
+		.reset_in12     (1'b0),                                // (terminated)
+		.reset_req_in12 (1'b0),                                // (terminated)
+		.reset_in13     (1'b0),                                // (terminated)
+		.reset_req_in13 (1'b0),                                // (terminated)
+		.reset_in14     (1'b0),                                // (terminated)
+		.reset_req_in14 (1'b0),                                // (terminated)
+		.reset_in15     (1'b0),                                // (terminated)
+		.reset_req_in15 (1'b0)                                 // (terminated)
+	);
+
+	altera_reset_controller #(
+		.NUM_RESET_INPUTS          (1),
+		.OUTPUT_RESET_SYNC_EDGES   ("deassert"),
+		.SYNC_DEPTH                (2),
+		.RESET_REQUEST_PRESENT     (0),
+		.RESET_REQ_WAIT_TIME       (1),
+		.MIN_RST_ASSERTION_TIME    (3),
+		.RESET_REQ_EARLY_DSRT_TIME (1),
+		.USE_RESET_REQUEST_IN0     (0),
+		.USE_RESET_REQUEST_IN1     (0),
+		.USE_RESET_REQUEST_IN2     (0),
+		.USE_RESET_REQUEST_IN3     (0),
+		.USE_RESET_REQUEST_IN4     (0),
+		.USE_RESET_REQUEST_IN5     (0),
+		.USE_RESET_REQUEST_IN6     (0),
+		.USE_RESET_REQUEST_IN7     (0),
+		.USE_RESET_REQUEST_IN8     (0),
+		.USE_RESET_REQUEST_IN9     (0),
+		.USE_RESET_REQUEST_IN10    (0),
+		.USE_RESET_REQUEST_IN11    (0),
+		.USE_RESET_REQUEST_IN12    (0),
+		.USE_RESET_REQUEST_IN13    (0),
+		.USE_RESET_REQUEST_IN14    (0),
+		.USE_RESET_REQUEST_IN15    (0),
+		.ADAPT_RESET_REQUEST       (0)
 	) rst_controller_001 (
-		.reset_in0      (~reset_reset_n),                         // reset_in0.reset
-		.reset_in1      (intel_niosv_g_0_dbg_reset_out_reset),    // reset_in1.reset
-		.clk            (clk_clk),                                //       clk.clk
-		.reset_out      (rst_controller_001_reset_out_reset),     // reset_out.reset
-		.reset_req      (rst_controller_001_reset_out_reset_req), //          .reset_req
-		.reset_req_in0  (1'b0),                                   // (terminated)
-		.reset_req_in1  (1'b0),                                   // (terminated)
-		.reset_in2      (1'b0),                                   // (terminated)
-		.reset_req_in2  (1'b0),                                   // (terminated)
-		.reset_in3      (1'b0),                                   // (terminated)
-		.reset_req_in3  (1'b0),                                   // (terminated)
-		.reset_in4      (1'b0),                                   // (terminated)
-		.reset_req_in4  (1'b0),                                   // (terminated)
-		.reset_in5      (1'b0),                                   // (terminated)
-		.reset_req_in5  (1'b0),                                   // (terminated)
-		.reset_in6      (1'b0),                                   // (terminated)
-		.reset_req_in6  (1'b0),                                   // (terminated)
-		.reset_in7      (1'b0),                                   // (terminated)
-		.reset_req_in7  (1'b0),                                   // (terminated)
-		.reset_in8      (1'b0),                                   // (terminated)
-		.reset_req_in8  (1'b0),                                   // (terminated)
-		.reset_in9      (1'b0),                                   // (terminated)
-		.reset_req_in9  (1'b0),                                   // (terminated)
-		.reset_in10     (1'b0),                                   // (terminated)
-		.reset_req_in10 (1'b0),                                   // (terminated)
-		.reset_in11     (1'b0),                                   // (terminated)
-		.reset_req_in11 (1'b0),                                   // (terminated)
-		.reset_in12     (1'b0),                                   // (terminated)
-		.reset_req_in12 (1'b0),                                   // (terminated)
-		.reset_in13     (1'b0),                                   // (terminated)
-		.reset_req_in13 (1'b0),                                   // (terminated)
-		.reset_in14     (1'b0),                                   // (terminated)
-		.reset_req_in14 (1'b0),                                   // (terminated)
-		.reset_in15     (1'b0),                                   // (terminated)
-		.reset_req_in15 (1'b0)                                    // (terminated)
+		.reset_in0      (~reset_reset_n),                     // reset_in0.reset
+		.clk            (clk_clk),                            //       clk.clk
+		.reset_out      (rst_controller_001_reset_out_reset), // reset_out.reset
+		.reset_req      (),                                   // (terminated)
+		.reset_req_in0  (1'b0),                               // (terminated)
+		.reset_in1      (1'b0),                               // (terminated)
+		.reset_req_in1  (1'b0),                               // (terminated)
+		.reset_in2      (1'b0),                               // (terminated)
+		.reset_req_in2  (1'b0),                               // (terminated)
+		.reset_in3      (1'b0),                               // (terminated)
+		.reset_req_in3  (1'b0),                               // (terminated)
+		.reset_in4      (1'b0),                               // (terminated)
+		.reset_req_in4  (1'b0),                               // (terminated)
+		.reset_in5      (1'b0),                               // (terminated)
+		.reset_req_in5  (1'b0),                               // (terminated)
+		.reset_in6      (1'b0),                               // (terminated)
+		.reset_req_in6  (1'b0),                               // (terminated)
+		.reset_in7      (1'b0),                               // (terminated)
+		.reset_req_in7  (1'b0),                               // (terminated)
+		.reset_in8      (1'b0),                               // (terminated)
+		.reset_req_in8  (1'b0),                               // (terminated)
+		.reset_in9      (1'b0),                               // (terminated)
+		.reset_req_in9  (1'b0),                               // (terminated)
+		.reset_in10     (1'b0),                               // (terminated)
+		.reset_req_in10 (1'b0),                               // (terminated)
+		.reset_in11     (1'b0),                               // (terminated)
+		.reset_req_in11 (1'b0),                               // (terminated)
+		.reset_in12     (1'b0),                               // (terminated)
+		.reset_req_in12 (1'b0),                               // (terminated)
+		.reset_in13     (1'b0),                               // (terminated)
+		.reset_req_in13 (1'b0),                               // (terminated)
+		.reset_in14     (1'b0),                               // (terminated)
+		.reset_req_in14 (1'b0),                               // (terminated)
+		.reset_in15     (1'b0),                               // (terminated)
+		.reset_req_in15 (1'b0)                                // (terminated)
 	);
 
 endmodule
