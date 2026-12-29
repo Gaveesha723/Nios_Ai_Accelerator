@@ -12,17 +12,10 @@ enable_language(CXX)
 
 add_executable(app.elf)
 
-# DIGIT_ACCEL_APP=ON  (default): classifier_accel.c - verifies the hardware
-#                     accelerator and times CPU baseline, CPU tuned (Method A)
-#                     and accelerator, 100 runs each.
-# DIGIT_ACCEL_APP=OFF: classifier.c - the original CPU-only profiling program,
-#                     kept unchanged as the frozen baseline.
-option(DIGIT_ACCEL_APP "Build classifier_accel.c (CPU vs accelerator) instead of classifier.c" ON)
-if(DIGIT_ACCEL_APP)
-    target_sources(app.elf PRIVATE classifier_accel.c)
-else()
-    target_sources(app.elf PRIVATE classifier.c)
-endif()
+target_sources(app.elf
+    PRIVATE
+        classifier.c
+)
 # Optimize the classifier application.
 target_compile_options(app.elf PRIVATE -O2)
 

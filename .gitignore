@@ -19,11 +19,30 @@ transcript
 *.o
 *.a
 
-# Accelerator simulation output (sim_accel/run_accel_tb.do, Icarus runs)
-/sim_accel/work_accel/
-/MAC Accelerator/work/
-/MAC Accelerator/tb_accel
-/MAC Accelerator/sim
+# Questa work folders and output
+work/
+*_work/
+/simulation/
 
-# Accelerator app build folder
-/software/app/build_accel/
+# Platform Designer editor state, reports and old testbench
+/.qsys_edit/
+/niosv_system/testbench/
+/niosv_system/*
+!/niosv_system/niosv_system.cmp
+!/niosv_system/synthesis/
+!/niosv_system/simulation/
+/niosv_system_tb.*
+
+# Software build folders: only the RAM images used by the simulations are kept
+/software/app/build*/*
+!/software/app/build_128k/
+!/software/app/build_accelerator/
+!/software/app/build_timed_O2/
+!/software/app/build*/onchip_memory2_0.hex
+*.backup
+
+# Local tool files
+*.qws
+serv_req_info.txt
+gdbopxdriscv.ini
+/ram.ver
