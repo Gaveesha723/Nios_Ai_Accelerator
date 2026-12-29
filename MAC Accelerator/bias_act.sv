@@ -1,3 +1,6 @@
+// ============================================================================
+// bias_act.sv (module bias_act_stage) - bias add + activation
+// ----------------------------------------------------------------------------
 // Input  : the 22-bit raw dot product from mac_line, with valid and tag.
 //          tag = {layer, 1'b0, neuron_idx[5:0]}   (layer 0 = Dense 1, 1 = Dense 2)
 //
@@ -12,11 +15,15 @@
 //   out_z      : raw z = sum + bias   (used as the SCORE for Dense 2, and for
 //                                      debug/verification for both layers)
 //   out_hidden : the uint8 hidden value (only meaningful when tag layer = 0)
+//
+// The bias ROM (module bias_rom) is generated into model_rom.sv by
+// scripts/gen_accel_files.py from software/app/digit_model.h, so the biases
+// can never differ from the ones the C code uses.
+// ============================================================================
 
 module bias_act_stage #(
     parameter SUM_W     = 22,
-    parameter SHIFT     = 6,             // output scaling: >> SHIFT
-    parameter BIAS_FILE = "bias.hex"
+    parameter SHIFT     = 6              // output scaling: >> SHIFT
 )(
     input  logic                     clk,
     input  logic                     rst_n,
@@ -33,17 +40,19 @@ module bias_act_stage #(
 
     localparam ROUND = 1 << (SHIFT - 1);     // +32 for SHIFT = 6
 
-    //stage 1: bias ROM read, delay the data by one cycle
+    // stage 1: bias ROM read, delay the data by one cycle
+    logic [31:0]             bias_raw;
     logic signed [31:0]      bias_q;
     logic signed [SUM_W-1:0] sum_d1;
     logic                    v_d1;
     logic [7:0]              t_d1;
 
-    bias_rom #(.BIAS_FILE(BIAS_FILE)) u_bias (
+    bias_rom u_bias (
         .clk (clk),
         .addr({in_tag[7], in_tag[5:0]}),
-        .q   (bias_q)
+        .q   (bias_raw)
     );
+    assign bias_q = $signed(bias_raw);
 
     always_ff @(posedge clk) begin
         if (!rst_n)
@@ -55,7 +64,7 @@ module bias_act_stage #(
         t_d1   <= in_tag;
     end
 
-    //stage 2: addition of the bias 
+    // stage 2: addition of the bias
     logic signed [31:0] z_d2;
     logic               v_d2;
     logic [7:0]         t_d2;
@@ -70,20 +79,15 @@ module bias_act_stage #(
         t_d2 <= t_d1;
     end
 
-    //stage 3: activation (ReLU, round, shift, clamp to 255)
+    // stage 3: activation (ReLU, round, shift, clamp to 255)
     logic signed [31:0] rnd, scaled;
     logic        [7:0]  hid_c;
 
-    always_comb begin
-        rnd    = z_d2 + ROUND;
-        scaled = rnd >>> SHIFT;
-        if (z_d2 <= 0)
-            hid_c = 8'd0;
-        else if (scaled > 255)
-            hid_c = 8'd255;
-        else
-            hid_c = scaled[7:0];
-    end
+    assign rnd    = z_d2 + ROUND;
+    assign scaled = rnd >>> SHIFT;
+    assign hid_c  = (z_d2 <= 0)     ? 8'd0   :
+                    (scaled > 255)  ? 8'd255 :
+                                      scaled[7:0];
 
     always_ff @(posedge clk) begin
         if (!rst_n)
@@ -94,25 +98,6 @@ module bias_act_stage #(
         out_tag    <= t_d2;
         out_z      <= z_d2;
         out_hidden <= hid_c;
-    end
-
-endmodule
-
-
-module bias_rom #(
-    parameter BIAS_FILE = "bias.hex"
-)(
-    input  logic        clk,
-    input  logic [6:0]  addr,
-    output logic [31:0] q
-);
-
-    (* romstyle = "M9K" *) logic [31:0] mem [0:127];
-
-    initial $readmemh(BIAS_FILE, mem);
-
-    always_ff @(posedge clk) begin
-        q <= mem[addr];             // 1-cycle read latency
     end
 
 endmodule
