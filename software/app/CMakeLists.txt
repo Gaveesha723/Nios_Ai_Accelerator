@@ -14,7 +14,7 @@ add_executable(app.elf)
 
 target_sources(app.elf
     PRIVATE
-        classifier.c
+        accelerator_test.c
 )
 # Optimize the classifier application.
 target_compile_options(app.elf PRIVATE -O2)

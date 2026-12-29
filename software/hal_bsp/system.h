@@ -2,9 +2,9 @@
  * system.h - SOPC Builder system and BSP software package information
  *
  * Machine generated for CPU 'intel_niosv_g_0' in SOPC Builder design 'niosv_system'
- * SOPC Builder design path: D:/Campus_ACA/Sem_5/DSD/Nios_Ai_Accelerator/niosv_system.sopcinfo
+ * SOPC Builder design path: D:/Campus_ACA/Sem_5/DSD/Copy_Accelerator/Nios_Ai_Accelerator/niosv_system.sopcinfo
  *
- * Generated: Wed Oct 07 10:53:39 IST 2026
+ * Generated: Wed Dec 09 22:46:46 IST 2026
  */
 
 /*
@@ -119,6 +119,7 @@
 
 #define __ALTERA_AVALON_JTAG_UART
 #define __ALTERA_AVALON_ONCHIP_MEMORY2
+#define __FEEDER_CPU_TEST
 #define __INTEL_NIOSV_G
 
 
@@ -158,6 +159,20 @@
 #define ALT_SYSTEM_NAME "niosv_system"
 #define ALT_SYS_CLK_TICKS_PER_SEC ALT_CPU_TICKS_PER_SEC
 #define ALT_TIMESTAMP_CLK_TIMER_DEVICE_TYPE ALT_CPU_TIMER_DEVICE_TYPE
+
+
+/*
+ * feeder_cpu_test_0 configuration
+ *
+ */
+
+#define ALT_MODULE_CLASS_feeder_cpu_test_0 feeder_cpu_test
+#define FEEDER_CPU_TEST_0_BASE 0x80000100
+#define FEEDER_CPU_TEST_0_IRQ -1
+#define FEEDER_CPU_TEST_0_IRQ_INTERRUPT_CONTROLLER_ID -1
+#define FEEDER_CPU_TEST_0_NAME "/dev/feeder_cpu_test_0"
+#define FEEDER_CPU_TEST_0_SPAN 256
+#define FEEDER_CPU_TEST_0_TYPE "feeder_cpu_test"
 
 
 /*

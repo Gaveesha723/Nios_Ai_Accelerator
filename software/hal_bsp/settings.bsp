@@ -2,12 +2,12 @@
 <sch:Settings xmlns:sch="http://www.altera.com/embeddedsw/bsp/schema">
         <BspType>hal2</BspType>
         <BspVersion>default</BspVersion>
-        <BspGeneratedTimeStamp>Oct 7, 2026 10:53:37 AM</BspGeneratedTimeStamp>
-        <BspGeneratedUnixTimeStamp>1791350617291</BspGeneratedUnixTimeStamp>
-        <BspGeneratedLocation>D:\Campus_ACA\Sem_5\DSD\Nios_Ai_Accelerator\software\hal_bsp</BspGeneratedLocation>
-        <BspSettingsFile>D:\Campus_ACA\Sem_5\DSD\Nios_Ai_Accelerator\software\hal_bsp\settings.bsp</BspSettingsFile>
-        <SopcDesignFile>D:\Campus_ACA\Sem_5\DSD\Nios_Ai_Accelerator\niosv_system.sopcinfo</SopcDesignFile>
-        <SystemFileHash>d3c1619d358a97f7bb716bb6d934f4884b8682636212585fec20d08576a6a1a</SystemFileHash>
+        <BspGeneratedTimeStamp>Dec 9, 2026 10:46:44 PM</BspGeneratedTimeStamp>
+        <BspGeneratedUnixTimeStamp>1796836604077</BspGeneratedUnixTimeStamp>
+        <BspGeneratedLocation>D:\Campus_ACA\Sem_5\DSD\Copy_Accelerator\Nios_Ai_Accelerator\software\hal_bsp</BspGeneratedLocation>
+        <BspSettingsFile>D:\Campus_ACA\Sem_5\DSD\Copy_Accelerator\Nios_Ai_Accelerator\software\hal_bsp\settings.bsp</BspSettingsFile>
+        <SopcDesignFile>D:\Campus_ACA\Sem_5\DSD\Copy_Accelerator\Nios_Ai_Accelerator\niosv_system.sopcinfo</SopcDesignFile>
+        <SystemFileHash>1a2b87f184f5b29e424174d354daf0cd6e76b27b9d5a6b642fc38d93376b</SystemFileHash>
         <JdiFile>default</JdiFile>
         <Cpu>intel_niosv_g_0</Cpu>
         <SchemaVersion>1.9</SchemaVersion>
@@ -622,6 +622,12 @@
                 <addressRange>0x80000000 - 0x80000007</addressRange>
                 <addressSpan>8</addressSpan>
                 <attributes>printable</attributes>
+        </MemoryMap>
+        <MemoryMap>
+                <slaveDescriptor>feeder_cpu_test_0</slaveDescriptor>
+                <addressRange>0x80000100 - 0x800001FF</addressRange>
+                <addressSpan>256</addressSpan>
+                <attributes/>
         </MemoryMap>
         <LinkerSection>
                 <sectionName>.text</sectionName>
