@@ -1,7 +1,18 @@
 	component niosv_system is
 		port (
-			clk_clk       : in std_logic := 'X'; -- clk
-			reset_reset_n : in std_logic := 'X'  -- reset_n
+			clk_clk              : in  std_logic                      := 'X'; -- clk
+			debug_mac_valid      : out std_logic;                             -- mac_valid
+			debug_mac_tag        : out std_logic_vector(7 downto 0);          -- mac_tag
+			debug_pixels         : out std_logic_vector(511 downto 0);        -- pixels
+			debug_weights        : out std_logic_vector(511 downto 0);        -- weights
+			debug_sw_result      : out std_logic_vector(31 downto 0);         -- sw_result
+			debug_bus_read       : out std_logic;                             -- bus_read
+			debug_bus_write      : out std_logic;                             -- bus_write
+			debug_bus_address    : out std_logic_vector(5 downto 0);          -- bus_address
+			debug_bus_writedata  : out std_logic_vector(31 downto 0);         -- bus_writedata
+			debug_bus_readdata   : out std_logic_vector(31 downto 0);         -- bus_readdata
+			debug_bus_byteenable : out std_logic_vector(3 downto 0);          -- bus_byteenable
+			reset_reset_n        : in  std_logic                      := 'X'  -- reset_n
 		);
 	end component niosv_system;
 
